@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Galaxy Collision Simulation Summary</title>
+  <style>
+    :root {
+      --blue: #00d4ff;
+      --gold: #ffd166;
+      --text: #ffffff;
+      --muted: #9db7c9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      background: linear-gradient(-45deg, #000000, #061521, #1a1300, #000000);
+      background-size: 400% 400%;
+      animation: gradientMove 8s ease infinite;
+    }
+
+    main {
+      position: relative;
+      width: min(100vw, 56.25vh);
+      height: min(100vh, 177.7778vw);
+      margin: auto;
+      padding: 34px 22px 26px;
+      overflow: hidden;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      opacity: 0.8;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(0, 212, 255, 0.7) 0 1px, transparent 2px),
+        radial-gradient(circle at 68% 26%, rgba(255, 209, 102, 0.7) 0 1px, transparent 2px),
+        radial-gradient(circle at 44% 74%, rgba(255, 255, 255, 0.55) 0 1px, transparent 2px);
+      background-size: 82px 82px, 116px 116px, 74px 74px;
+      animation: starDrift 12s linear infinite;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-shadow: 0 0 12px var(--blue), 0 0 28px rgba(0, 212, 255, 0.5);
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 2;
+      margin: 8px 0 0;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+      text-shadow: 0 0 9px var(--gold);
+    }
+
+    .diagram {
+      position: relative;
+      z-index: 2;
+      height: 360px;
+      margin: 22px -4px 0;
+      opacity: 0;
+      animation: fadeSlideIn 0.4s ease 1s forwards;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .description {
+      position: relative;
+      z-index: 2;
+      margin: 10px 0 0;
+      color: #d9f6ff;
+      font-size: 16px;
+      line-height: 1.55;
+      opacity: 0;
+      animation: fadeSlideIn 0.4s ease 1s forwards;
+    }
+
+    .prompt-section {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      padding: 16px;
+      border: 1px solid rgba(0, 212, 255, 0.34);
+      background: rgba(0, 0, 0, 0.42);
+      box-shadow: 0 0 22px rgba(0, 212, 255, 0.14), inset 0 0 20px rgba(255, 209, 102, 0.05);
+      opacity: 0;
+      animation: fadeSlideIn 0.4s ease 2s forwards;
+    }
+
+    .prompt-section h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .prompt-section ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .prompt-section li {
+      min-height: 24px;
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .prompt-text {
+      display: block;
+      width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--blue);
+      animation: typing 0.9s steps(30, end) forwards, caret 0.7s step-end infinite;
+    }
+
+    li:nth-child(1) .prompt-text { animation-delay: 3s, 3s; }
+    li:nth-child(2) .prompt-text { animation-delay: 4s, 4s; }
+    li:nth-child(3) .prompt-text { animation-delay: 5s, 5s; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes starDrift {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 82px 120px, -116px 80px, 74px -90px; }
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes caret {
+      50% { border-color: transparent; }
+    }
+
+    @media (max-width: 430px) {
+      main { padding: 28px 18px 22px; }
+      h1 { font-size: 31px; }
+      .diagram { height: 330px; }
+      .prompt-section li { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="stars"></div>
+    <h1>銀河の衝突</h1>
+    <p class="subtitle">Galaxy Collision Simulation</p>
+
+    <section class="diagram" aria-label="銀河衝突の概要図">
+      <svg viewBox="0 0 360 360" role="img">
+        <defs>
+          <radialGradient id="blueCore">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="22%" stop-color="#00d4ff"/>
+            <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="goldCore">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="22%" stop-color="#ffd166"/>
+            <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#glow)">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 135 170;360 135 170" dur="8s" repeatCount="indefinite"/>
+            <ellipse cx="135" cy="170" rx="92" ry="34" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.65"/>
+            <ellipse cx="135" cy="170" rx="66" ry="22" fill="none" stroke="#7ee8ff" stroke-width="1" opacity="0.55"/>
+            <circle cx="135" cy="170" r="38" fill="url(#blueCore)"/>
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="360 225 190;0 225 190" dur="8s" repeatCount="indefinite"/>
+            <ellipse cx="225" cy="190" rx="92" ry="34" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.68"/>
+            <ellipse cx="225" cy="190" rx="66" ry="22" fill="none" stroke="#ffe7a3" stroke-width="1" opacity="0.55"/>
+            <circle cx="225" cy="190" r="38" fill="url(#goldCore)"/>
+          </g>
+          <path d="M 62 120 C 126 70, 198 284, 300 230" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.42" stroke-dasharray="7 8">
+            <animate attributeName="stroke-dashoffset" from="90" to="0" dur="3s" repeatCount="indefinite"/>
+          </path>
+          <circle r="4" fill="#ffffff">
+            <animateMotion dur="4.6s" repeatCount="indefinite" path="M 62 120 C 126 70, 198 284, 300 230"/>
+          </circle>
+        </g>
+      </svg>
+    </section>
+
+    <p class="description">2つの巨大な渦巻き銀河が重力で引き合い、星の軌跡を伸ばしながら合体する宇宙規模のダンス。</p>
+
+    <section class="prompt-section">
+      <h2>プロンプト(要約)</h2>
+      <ul>
+        <li><span class="prompt-text">数万個の星で銀河衝突を高速シミュレーション</span></li>
+        <li><span class="prompt-text">ネオンブルーとゴールドの粒子、Bloom、Trail演出</span></li>
+        <li><span class="prompt-text">30秒の自動カメラとリアルタイムHUDを実装</span></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

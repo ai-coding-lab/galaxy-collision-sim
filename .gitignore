@@ -1,0 +1,6 @@
+.DS_Store
+.dev_start_time
+node_modules/
+dist/
+coverage/
+*.log

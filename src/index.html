@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Galaxy Collision Simulation</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="stage" aria-label="Galaxy collision simulation">
+    <canvas id="space"></canvas>
+    <div class="scanline"></div>
+
+    <section class="hud top-left">
+      <div class="label">TIME ELAPSED</div>
+      <div class="value"><span id="timeValue">0.00</span><small>億年</small></div>
+    </section>
+
+    <section class="hud top-right">
+      <div class="label">CORE MASS</div>
+      <div class="value"><span id="massValue">0.00</span><small>x10^12M</small></div>
+    </section>
+
+    <section class="hud bottom-left">
+      <div class="label">STAR COLLISIONS</div>
+      <div class="value"><span id="collisionValue">0</span></div>
+    </section>
+
+    <section class="hud bottom-right">
+      <div class="label">CAMERA</div>
+      <div class="value status"><span id="cameraValue">AUTO</span><small id="fpsValue">60fps</small></div>
+    </section>
+
+    <div class="title">
+      <p>GALAXY MERGER</p>
+      <h1>衝突する銀河</h1>
+    </div>
+
+    <div class="reticle" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

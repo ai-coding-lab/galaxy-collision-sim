@@ -1,0 +1,226 @@
+:root {
+  color-scheme: dark;
+  --blue: #00d4ff;
+  --gold: #ffd166;
+  --cyan-dim: rgba(0, 212, 255, 0.2);
+  --gold-dim: rgba(255, 209, 102, 0.2);
+  --panel: rgba(0, 0, 0, 0.36);
+  --text: #ffffff;
+  --muted: #a8c5d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000000;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color: var(--text);
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, 56.25vh);
+  height: min(100vh, 177.7778vw);
+  margin: auto;
+  overflow: hidden;
+  background: #000000;
+  touch-action: none;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 4px, 34px 34px;
+  mix-blend-mode: screen;
+  opacity: 0.36;
+  animation: scanDrift 12s linear infinite;
+}
+
+.hud {
+  position: absolute;
+  z-index: 3;
+  min-width: 132px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: var(--panel);
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.12), inset 0 0 20px rgba(0, 212, 255, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+.top-left {
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+}
+
+.top-right {
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  text-align: right;
+  border-color: rgba(255, 209, 102, 0.32);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.12), inset 0 0 20px rgba(255, 209, 102, 0.05);
+}
+
+.bottom-left {
+  bottom: 70px;
+  left: 14px;
+}
+
+.bottom-right {
+  bottom: 70px;
+  right: 14px;
+  text-align: right;
+  border-color: rgba(255, 209, 102, 0.32);
+}
+
+.label {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.value {
+  margin-top: 6px;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  text-shadow: 0 0 10px currentColor;
+}
+
+.value small {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  text-shadow: none;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status small {
+  margin: 0;
+}
+
+.title {
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.title p {
+  margin: 0 0 2px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 0 9px var(--gold);
+}
+
+.title h1 {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: #ffffff;
+  text-shadow: 0 0 12px var(--blue), 0 0 26px rgba(0, 212, 255, 0.45);
+}
+
+.reticle {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 94px;
+  height: 94px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px var(--blue));
+}
+
+.reticle::before,
+.reticle::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.reticle::before {
+  left: 50%;
+  top: -18px;
+  width: 1px;
+  height: 130px;
+}
+
+.reticle::after {
+  top: 50%;
+  left: -18px;
+  width: 130px;
+  height: 1px;
+}
+
+.progress {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 58px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  box-shadow: 0 0 14px var(--blue);
+}
+
+@keyframes scanDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 120px, 34px 34px; }
+}
+
+@media (max-width: 430px) {
+  .hud {
+    min-width: 118px;
+    padding: 8px 9px;
+  }
+
+  .value {
+    font-size: 20px;
+  }
+
+  .bottom-left,
+  .bottom-right {
+    bottom: 62px;
+  }
+}
